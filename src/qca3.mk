@@ -4,8 +4,8 @@ PKG             := qca3
 $(PKG)_WEBSITE  := https://github.com/psi-im/qca
 $(PKG)_DESCR    := Qt Cryptographic Architecture
 $(PKG)_IGNORE   :=
-$(PKG)_VERSION  := 3.0.12
-$(PKG)_CHECKSUM := b5786b4207bfbb48f0067bfacc0612943ee78f04cc58d8feb5749c121c9e5281
+$(PKG)_VERSION  := 3.5.5
+$(PKG)_CHECKSUM := bf06511c3c59f62ed65551e56ddb8016b12e82955e6e71a604709f5db1f781f3
 $(PKG)_GH_CONF  := psi-im/qca/tags,v
 $(PKG)_DEPS     := cc openssl qtbase
 
@@ -14,7 +14,8 @@ define $(PKG)_BUILD
 	-DCMAKE_INSTALL_PREFIX=$(PREFIX)/$(TARGET) \
         -DBUILD_TESTS=OFF \
         -DBUILD_TOOLS=OFF \
-        -DUSE_RELATIVE_PATHS=OFF \
+        -DBUILD_WITH_QT6=OFF \
+        -DUSE_RELATIVE_PATHS=ON \
         -DBUILD_PLUGINS="auto" \
         -DQCA_MAN_INSTALL_DIR="$(BUILD_DIR)/null"
     $(MAKE) -C '$(BUILD_DIR)' -j $(JOBS)
